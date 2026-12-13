@@ -60,13 +60,29 @@
         backdrop-filter: blur(12px);
       }
 
-      .card img,
-      .card video {
+      .media-frame {
+        aspect-ratio: 16 / 10;
+      }
+
+      .media-frame img,
+      .media-frame video {
         display: block;
         width: 100%;
-        aspect-ratio: 16 / 10;
+        height: 100%;
         object-fit: cover;
       }
+
+      .unavailable {
+        display: grid;
+        height: 100%;
+        margin: 0;
+        padding: 24px;
+        place-items: center;
+        color: rgba(248, 247, 255, .72);
+        text-align: center;
+      }
+
+      [hidden] { display: none !important; }
 
       .label {
         margin: 0;
@@ -86,16 +102,30 @@
       <h1>Guys Ye hai Akanksha</h1>
       <section class="media-grid" aria-label="Akanksha photo and video">
         <article class="card">
-          <img src="Akanksha.jpg" alt="Akanksha" />
+          <div class="media-frame">
+            <img src="Akanksha.jpg" alt="Akanksha" />
+            <p class="unavailable" hidden>Photo not available.</p>
+          </div>
           <p class="label">Photo</p>
         </article>
         <article class="card">
-          <video src="Akanksha1.mp4" controls playsinline poster="Akanksha.jpg">
-            Your browser does not support the video element.
-          </video>
+          <div class="media-frame">
+            <video src="Akanksha1.mp4" controls playsinline poster="Akanksha.jpg">
+              Your browser does not support the video element.
+            </video>
+            <p class="unavailable" hidden>Video not available.</p>
+          </div>
           <p class="label">Video</p>
         </article>
       </section>
     </main>
+    <script>
+      document.querySelectorAll(".media-frame img, .media-frame video").forEach((media) => {
+        media.addEventListener("error", () => {
+          media.hidden = true;
+          media.nextElementSibling.hidden = false;
+        });
+      });
+    </script>
   </body>
 </html>

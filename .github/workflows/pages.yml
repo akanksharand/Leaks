@@ -21,7 +21,12 @@ jobs:
       - name: Prepare site
         run: |
           mkdir site
-          cp index.html Akanksha.jpg Akanksha1.mp4 site/
+          cp index.html site/
+          for media in Akanksha.jpg Akanksha1.mp4; do
+            if [ -f "$media" ]; then
+              cp "$media" site/
+            fi
+          done
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
